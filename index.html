@@ -6,8 +6,18 @@
   <title>Happy New Year</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Herr+Von+Muellerhoff&display=swap" rel="stylesheet">
   <style>
+    /* Loads exact Bollivia Rosilla font if you upload BolliviaRosilla.ttf to your GitHub folder */
+    @font-face {
+      font-family: 'Bollivia Rosilla';
+      src: url('BolliviaRosilla.woff2') format('woff2'),
+           url('BolliviaRosilla.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
     * {
       margin: 0;
       padding: 0;
@@ -45,12 +55,12 @@
     }
 
     h1 {
-      font-family: 'Alex Brush', cursive;
-      font-size: clamp(4.2rem, 12vw, 8.5rem);
+      font-family: 'Bollivia Rosilla', 'Herr Von Muellerhoff', cursive;
+      font-size: clamp(4.8rem, 14vw, 9.5rem);
       font-weight: 400;
       color: #fff8e7;
-      letter-spacing: 2px;
-      line-height: 1.15;
+      letter-spacing: 3px;
+      line-height: 1.2;
       text-shadow:
         0 0 15px rgba(255, 223, 130, 0.85),
         0 0 35px rgba(255, 175, 65, 0.55),
@@ -94,158 +104,6 @@
       height = canvas.height = window.innerHeight;
     });
 
-    // ==========================================
-    // REALISTIC WEB AUDIO PYROTECHNIC SYNTHESIZER
-    // ==========================================
-    let audioCtx = null;
-    let noiseBuffer = null;
-
-    function initAudio() {
-      if (!audioCtx) {
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        audioCtx = new AudioContext();
-
-        // Create 2 seconds of white noise buffer for explosions & crackles
-        const bufferSize = audioCtx.sampleRate * 2;
-        noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-        const output = noiseBuffer.getChannelData(0);
-        for (let i = 0; i < bufferSize; i++) {
-          output[i] = Math.random() * 2 - 1;
-        }
-      }
-      if (audioCtx.state === 'suspended') {
-        audioCtx.resume();
-      }
-    }
-
-    // Unlock audio on first touch/click anywhere
-    window.addEventListener('pointerdown', initAudio, { once: true });
-
-    // Subtle rising rocket whistle
-    function playLaunchSound(x) {
-      if (!audioCtx || audioCtx.state !== 'running') return;
-      if (Math.random() > 0.45) return; // Only some shells whistle like real shows
-
-      const now = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      const panner = audioCtx.createStereoPanner();
-
-      panner.pan.value = Math.max(-1, Math.min(1, (x / width) * 2 - 1));
-
-      const startFreq = 500 + Math.random() * 250;
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(startFreq, now);
-      osc.frequency.exponentialRampToValueAtTime(startFreq * 2.1, now + 0.65);
-
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.linearRampToValueAtTime(0.035, now + 0.15);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.7);
-
-      osc.connect(gain);
-      gain.connect(panner);
-      panner.connect(audioCtx.destination);
-
-      osc.start(now);
-      osc.stop(now + 0.72);
-    }
-
-    // Realistic firework explosion + optional crackling sparks
-    function playBlastSound(x, shellType, hasCrackle) {
-      if (!audioCtx || audioCtx.state !== 'running' || !noiseBuffer) return;
-
-      const now = audioCtx.currentTime;
-      const panner = audioCtx.createStereoPanner();
-      panner.pan.value = Math.max(-1, Math.min(1, (x / width) * 2 - 1));
-      panner.connect(audioCtx.destination);
-
-      // 1. Deep Low-End Concussion Thump
-      const subOsc = audioCtx.createOscillator();
-      const subGain = audioCtx.createGain();
-      subOsc.type = 'sine';
-      const baseFreq = shellType === 'double' ? 95 : 115;
-      subOsc.frequency.setValueAtTime(baseFreq, now);
-      subOsc.frequency.exponentialRampToValueAtTime(28, now + 0.45);
-
-      subGain.gain.setValueAtTime(0.45, now);
-      subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
-
-      subOsc.connect(subGain);
-      subGain.connect(panner);
-      subOsc.start(now);
-      subOsc.stop(now + 0.52);
-
-      // 2. Filtered Noise Air Burst & Echo Rumble
-      const noise = audioCtx.createBufferSource();
-      noise.buffer = noiseBuffer;
-
-      const filter = audioCtx.createBiquadFilter();
-      filter.type = 'lowpass';
-      filter.frequency.setValueAtTime(shellType === 'willow' ? 900 : 1400, now);
-      filter.frequency.exponentialRampToValueAtTime(160, now + 1.2);
-
-      const noiseGain = audioCtx.createGain();
-      const peakGain = shellType === 'double' ? 0.55 : 0.42;
-      noiseGain.gain.setValueAtTime(peakGain, now);
-      noiseGain.gain.exponentialRampToValueAtTime(0.001, now + (shellType === 'willow' ? 1.5 : 1.15));
-
-      noise.connect(filter);
-      filter.connect(noiseGain);
-      noiseGain.connect(panner);
-
-      noise.start(now);
-      noise.stop(now + 1.55);
-
-      // Secondary boom for double-ring shells
-      if (shellType === 'double') {
-        const noise2 = audioCtx.createBufferSource();
-        noise2.buffer = noiseBuffer;
-        const filter2 = audioCtx.createBiquadFilter();
-        filter2.type = 'lowpass';
-        filter2.frequency.setValueAtTime(1100, now + 0.08);
-        filter2.frequency.exponentialRampToValueAtTime(140, now + 1.1);
-
-        const gain2 = audioCtx.createGain();
-        gain2.gain.setValueAtTime(0.001, now);
-        gain2.gain.setValueAtTime(0.35, now + 0.08);
-        gain2.gain.exponentialRampToValueAtTime(0.001, now + 1.15);
-
-        noise2.connect(filter2);
-        filter2.connect(gain2);
-        gain2.connect(panner);
-        noise2.start(now + 0.08);
-        noise2.stop(now + 1.2);
-      }
-
-      // 3. High-frequency sharp crackle pops
-      if (hasCrackle) {
-        const crackleCount = 14 + Math.floor(Math.random() * 10);
-        for (let i = 0; i < crackleCount; i++) {
-          const delay = 0.28 + Math.random() * 0.65;
-          const pop = audioCtx.createBufferSource();
-          pop.buffer = noiseBuffer;
-
-          const hp = audioCtx.createBiquadFilter();
-          hp.type = 'highpass';
-          hp.frequency.value = 2400;
-
-          const popGain = audioCtx.createGain();
-          popGain.gain.setValueAtTime(0.16, now + delay);
-          popGain.gain.exponentialRampToValueAtTime(0.001, now + delay + 0.045);
-
-          pop.connect(hp);
-          hp.connect(popGain);
-          popGain.connect(panner);
-
-          pop.start(now + delay);
-          pop.stop(now + delay + 0.05);
-        }
-      }
-    }
-
-    // ==========================================
-    // FIREWORKS VISUAL ENGINE
-    // ==========================================
     const palettes = [
       [42, 48],    // Warm Gold & Champagne
       [18, 32],    // Amber & Orange Chrysanthemum
@@ -270,8 +128,6 @@
         this.vx = Math.cos(angle) * this.speed;
         this.vy = Math.sin(angle) * this.speed;
         this.exploded = false;
-
-        playLaunchSound(this.x);
       }
 
       update() {
@@ -369,8 +225,6 @@
       const crackle = Math.random() < 0.35;
 
       if (shellRoll < 0.45) {
-        // Chrysanthemum / Peony sphere
-        playBlastSound(x, 'peony', crackle);
         const count = 130;
         const maxSpeed = 6.5 + Math.random() * 2.5;
         for (let i = 0; i < count; i++) {
@@ -380,8 +234,6 @@
           sparks.push(new Spark(x, y, Math.cos(angle) * speed, Math.sin(angle) * speed, hue, crackle));
         }
       } else if (shellRoll < 0.8) {
-        // Double-ring concentric shell
-        playBlastSound(x, 'double', crackle);
         const outerCount = 110;
         const innerCount = 55;
         const outerSpeed = 7.2 + Math.random() * 1.5;
@@ -398,8 +250,6 @@
           sparks.push(new Spark(x, y, Math.cos(angle) * speed, Math.sin(angle) * speed, secondaryHue, false));
         }
       } else {
-        // Golden Willow cascading shell
-        playBlastSound(x, 'willow', false);
         const count = 120;
         const maxSpeed = 6.8;
         for (let i = 0; i < count; i++) {
@@ -413,9 +263,7 @@
       }
     }
 
-    // Launch extra firework & unlock audio on tap/click
     window.addEventListener('pointerdown', (e) => {
-      initAudio();
       rockets.push(new Rocket(e.clientX, e.clientY));
     });
 
@@ -456,7 +304,6 @@
       requestAnimationFrame(loop);
     }
 
-    // Opening trio of fireworks
     setTimeout(() => rockets.push(new Rocket(width * 0.3, height * 0.28)), 100);
     setTimeout(() => rockets.push(new Rocket(width * 0.7, height * 0.25)), 350);
     setTimeout(() => rockets.push(new Rocket(width * 0.5, height * 0.2)), 600);
