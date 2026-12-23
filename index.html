@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy New Year 2027 ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body, html {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(ellipse at bottom, #130b29 0%, #05020d 100%);
+      font-family: 'Montserrat', sans-serif;
+      color: #fff;
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      cursor: crosshair;
+    }
+
+    .overlay {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      pointer-events: none;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 215, 160, 0.25);
+      border-radius: 24px;
+      padding: 40px 32px;
+      max-width: 540px;
+      width: 100%;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), inset 0 0 25px rgba(255, 182, 193, 0.1);
+      animation: floatCard 6s ease-in-out infinite;
+    }
+
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .subtitle {
+      font-size: 0.85rem;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: #ffd700;
+      margin-bottom: 10px;
+      text-shadow: 0 0 12px rgba(255, 215, 0, 0.6);
+    }
+
+    .title {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(3.2rem, 8vw, 5rem);
+      font-weight: 400;
+      line-height: 1.1;
+      background: linear-gradient(90deg, #fff, #ff9ebb, #ffd700, #fff);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shine 4s linear infinite;
+      margin-bottom: 6px;
+    }
+
+    @keyframes shine {
+      to { background-position: 200% center; }
+    }
+
+    .year {
+      font-size: clamp(2.4rem, 6vw, 3.6rem);
+      font-weight: 600;
+      letter-spacing: 8px;
+      color: #fff;
+      text-shadow: 0 0 20px rgba(255, 105, 180, 0.8), 0 0 40px rgba(255, 215, 0, 0.5);
+      margin-bottom: 20px;
+    }
+
+    .tagline {
+      font-size: 0.95rem;
+      font-weight: 300;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.88);
+      margin-bottom: 28px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      pointer-events: auto;
+    }
+
+    .btn {
+      padding: 12px 24px;
+      border-radius: 50px;
+      border: 1px solid rgba(255, 215, 0, 0.5);
+      background: linear-gradient(135deg, rgba(255, 105, 180, 0.28), rgba(255, 215, 0, 0.22));
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 20px rgba(255, 105, 180, 0.25);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      background: linear-gradient(135deg, rgba(255, 105, 180, 0.5), rgba(255, 215, 0, 0.4));
+      box-shadow: 0 6px 25px rgba(255, 215, 0, 0.45);
+    }
+
+    .hint {
+      position: fixed;
+      bottom: 18px;
+      width: 100%;
+      text-align: center;
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      color: rgba(255, 255, 255, 0.45);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Love Note Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 2, 13, 0.82);
+      backdrop-filter: blur(6px);
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+
+    .modal-backdrop.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-box {
+      background: linear-gradient(145deg, #1b0f36, #0d071e);
+      border: 1px solid rgba(255, 182, 193, 0.4);
+      border-radius: 22px;
+      padding: 36px 28px;
+      max-width: 460px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.85), 0 0 35px rgba(255, 105, 180, 0.25);
+      transform: scale(0.9);
+      transition: transform 0.4s ease;
+    }
+
+    .modal-backdrop.active .modal-box {
+      transform: scale(1);
+    }
+
+    .modal-box h2 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.6rem;
+      color: #ff9ebb;
+      margin-bottom: 14px;
+    }
+
+    .modal-box p {
+      font-size: 0.95rem;
+      line-height: 1.75;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 24px;
+      font-weight: 300;
+    }
+
+    .signature {
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.9rem;
+      color: #ffd700;
+      display: block;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="sky"></canvas>
+
+  <div class="overlay">
+    <div class="card">
+      <div class="subtitle">Wishing You Magic &amp; Love</div>
+      <h1 class="title">Happy New Year</h1>
+      <div class="year">2027</div>
+      <p class="tagline">
+        Every firework in the sky tonight shines a little brighter because I get to step into a brand new year with you.
+      </p>
+      <div class="btn-group">
+        <button class="btn" id="blastBtn">🎆 Grand Finale Blast</button>
+        <button class="btn" id="noteBtn">💌 Read My Note</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="hint">TAP ANYWHERE ON THE SKY FOR FIREWORKS ✨</div>
+
+  <!-- Love Note Modal -->
+  <div class="modal-backdrop" id="modal">
+    <div class="modal-box">
+      <h2>My Favorite Person ❤️</h2>
+      <p>
+        Looking back at everything we’ve shared, my favorite part of this past year is still you. You are my safe place, my biggest smile, and the best thing that ever happened to me.<br><br>
+        No matter what 2027 brings, as long as I’m walking into it with you by my side, I know it’s going to be unforgettable.
+        <span class="signature">Forever Yours ✨</span>
+      </p>
+      <button class="btn" id="closeModal">Close &amp; Watch Fireworks</button>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('sky');
+    const ctx = canvas.getContext('2d');
+
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    const colors = [
+      '#ff4d8d', // Rose Pink
+      '#ffd700', // Gold
+      '#ff9ebb', // Soft Blush
+      '#00f2fe', // Cyan Spark
+      '#b388ff', // Lavender
+      '#ff6e40', // Warm Coral
+      '#ffffff'  // Starlight White
+    ];
+
+    // Background twinkling stars
+    const stars = Array.from({ length: 130 }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() * 1.5 + 0.3,
+      alpha: Math.random(),
+      speed: Math.random() * 0.02 + 0.005
+    }));
+
+    class Rocket {
+      constructor(targetX, targetY, isHeart = false) {
+        this.x = targetX ? targetX + (Math.random() - 0.5) * 80 : Math.random() * (width * 0.8) + width * 0.1;
+        this.y = height;
+        this.targetX = targetX || this.x + (Math.random() - 0.5) * 120;
+        this.targetY = targetY || Math.random() * (height * 0.45) + height * 0.1;
+        this.color = colors[Math.floor(Math.random() * colors.length)];
+        this.isHeart = isHeart || Math.random() < 0.32;
+        this.trail = [];
+        this.speed = 9 + Math.random() * 3;
+        const angle = Math.atan2(this.targetY - this.y, this.targetX - this.x);
+        this.vx = Math.cos(angle) * this.speed;
+        this.vy = Math.sin(angle) * this.speed;
+        this.exploded = false;
+      }
+
+      update() {
+        this.trail.push({ x: this.x, y: this.y });
+        if (this.trail.length > 8) this.trail.shift();
+
+        this.x += this.vx;
+        this.y += this.vy;
+        this.vy += 0.06; // subtle gravity
+
+        const dist = Math.hypot(this.targetX - this.x, this.targetY - this.y);
+        if (dist < 15 || this.vy >= 0) {
+          this.exploded = true;
+          createExplosion(this.x, this.y, this.color, this.isHeart);
+        }
+      }
+
+      draw() {
+        ctx.beginPath();
+        for (let i = 0; i < this.trail.length; i++) {
+          const point = this.trail[i];
+          ctx.lineTo(point.x, point.y);
+        }
+        ctx.strokeStyle = this.color;
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, 3, 0, Math.PI * 2);
+        ctx.fillStyle = '#fff';
+        ctx.fill();
+      }
+    }
+
+    class Particle {
+      constructor(x, y, vx, vy, color, size = 2.4) {
+        this.x = x;
+        this.y = y;
+        this.vx = vx;
+        this.vy = vy;
+        this.color = color;
+        this.alpha = 1;
+        this.decay = Math.random() * 0.015 + 0.012;
+        this.size = size;
+        this.twinkle = Math.random() > 0.5;
+      }
+
+      update() {
+        this.vx *= 0.965;
+        this.vy *= 0.965;
+        this.vy += 0.055; // gravity fall
+        this.x += this.vx;
+        this.y += this.vy;
+        this.alpha -= this.decay;
+      }
+
+      draw() {
+        if (this.alpha <= 0) return;
+        ctx.save();
+        const flicker = this.twinkle ? (0.6 + Math.random() * 0.4) : 1;
+        ctx.globalAlpha = Math.max(0, this.alpha * flicker);
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = this.color;
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = this.color;
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    let rockets = [];
+    let particles = [];
+
+    function createExplosion(x, y, mainColor, isHeart) {
+      const secondaryColor = colors[Math.floor(Math.random() * colors.length)];
+
+      if (isHeart) {
+        // Parametric heart shape firework burst
+        const count = 90;
+        const scale = 0.32 + Math.random() * 0.14;
+        for (let i = 0; i < count; i++) {
+          const t = (Math.PI * 2 * i) / count;
+          const hx = 16 * Math.pow(Math.sin(t), 3);
+          const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+          particles.push(new Particle(x, y, hx * scale, hy * scale, '#ff4d8d', 2.6));
+        }
+        // Inner golden sparkle core
+        for (let i = 0; i < 25; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = Math.random() * 3;
+          particles.push(new Particle(x, y, Math.cos(angle) * speed, Math.sin(angle) * speed, '#ffd700', 2));
+        }
+      } else {
+        // Multi-ring spherical firework blast
+        const count = 110;
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = Math.random() * 6.5 + 1.5;
+          const color = i % 3 === 0 ? secondaryColor : mainColor;
+          particles.push(new Particle(x, y, Math.cos(angle) * speed, Math.sin(angle) * speed, color));
+        }
+      }
+    }
+
+    function launchSalvo(count = 7) {
+      for (let i = 0; i < count; i++) {
+        setTimeout(() => {
+          rockets.push(new Rocket(
+            (width / (count + 1)) * (i + 1),
+            height * (0.18 + Math.random() * 0.22),
+            i % 2 === 0
+          ));
+        }, i * 180);
+      }
+    }
+
+    // Interactive click/tap to launch fireworks
+    canvas.addEventListener('pointerdown', (e) => {
+      rockets.push(new Rocket(e.clientX, e.clientY, Math.random() < 0.45));
+    });
+
+    // Buttons & Modal controls
+    document.getElementById('blastBtn').addEventListener('click', () => launchSalvo(8));
+
+    const modal = document.getElementById('modal');
+    document.getElementById('noteBtn').addEventListener('click', () => {
+      modal.classList.add('active');
+      launchSalvo(5);
+    });
+    document.getElementById('closeModal').addEventListener('click', () => {
+      modal.classList.remove('active');
+    });
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.remove('active');
+    });
+
+    // Animation Loop
+    let autoLaunchTimer = 0;
+    function animate() {
+      // Motion blur trail effect
+      ctx.fillStyle = 'rgba(7, 3, 18, 0.22)';
+      ctx.fillRect(0, 0, width, height);
+
+      // Draw twinkling stars
+      stars.forEach(s => {
+        s.alpha += s.speed;
+        const opacity = 0.3 + Math.abs(Math.sin(s.alpha)) * 0.7;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${opacity})`;
+        ctx.fill();
+      });
+
+      // Auto launch fireworks periodically
+      autoLaunchTimer++;
+      if (autoLaunchTimer % 42 === 0) {
+        rockets.push(new Rocket());
+      }
+
+      // Update & draw rockets
+      for (let i = rockets.length - 1; i >= 0; i--) {
+        rockets[i].update();
+        rockets[i].draw();
+        if (rockets[i].exploded) rockets.splice(i, 1);
+      }
+
+      // Update & draw explosion particles
+      for (let i = particles.length - 1; i >= 0; i--) {
+        particles[i].update();
+        particles[i].draw();
+        if (particles[i].alpha <= 0) particles.splice(i, 1);
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    // Initial opening salvo
+    launchSalvo(5);
+    animate();
+  </script>
+</body>
+</html>
