@@ -74,17 +74,22 @@
     .back-btn {
       position: fixed; left: 50%; transform: translateX(-50%); z-index: 5;
       bottom: calc(24px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
-      min-height: 44px; padding: 6px 22px; border-radius: 999px; cursor: pointer;
+      width: 48px; height: 48px; border-radius: 999px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
       background: rgba(11, 16, 33, 0.85); border: 1px solid rgba(255, 215, 140, 0.45); color: #ffe9bd;
-      font-family: 'Caveat', cursive; font-weight: 600; font-size: 1.4rem;
+      font-size: 1.35rem; line-height: 1;
       backdrop-filter: blur(6px);
     }
     .letter-date { text-align: center; font-size: 1.35rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255, 232, 183, 0.75); margin-bottom: 22px; }
     .letter-salutation { font-size: clamp(2.3rem, 8vw, 2.9rem); font-weight: 700; line-height: 1.2; margin-bottom: 20px; }
     .letter-inner p { font-size: clamp(1.6rem, 6vw, 1.9rem); font-weight: 500; line-height: 1.45; margin-bottom: 0.9em; }
-    .letter-inner p strong { font-weight: 700; color: #ffe9bd; }
-    .letter-signoff { margin-top: 6px; }
-    .letter-signoff .closing { margin-bottom: 0.15em; }
+    .letter-inner .highlight {
+      font-weight: 700;
+      color: #ffe9bd;
+      text-shadow: 0 0 12px rgba(255, 215, 130, 0.55);
+    }
+    .letter-signoff { margin-top: 10px; }
+    .letter-signoff .closing { margin-bottom: 0.25em; }
     .letter-signature { font-size: clamp(2.4rem, 9vw, 3.1rem); font-weight: 700; line-height: 1.2; }
   </style>
 </head>
@@ -96,22 +101,22 @@
   <section class="letter-page" id="letter-page" aria-label="Love letter" aria-hidden="true">
     <div class="letter-inner">
       <div class="letter-date">1 January 2027</div>
-      <div class="letter-salutation">My dearest Archanamadhu,</div>
+      <div class="letter-salutation">Nte ellam ellam ayya Archanamadhu,</div>
 
-      <p>Another year is ending, and before the calendar turns, there is one thing I want to say properly — <strong>thank you</strong>. Thank you for staying, for listening, for laughing with me on the ordinary days, and for being the person my mind goes to first, whatever the day brings.</p>
+      <p>Happy New Year, itrem nall ente lifil ellam sahich eknne ninnenu <span class="highlight">Thank you</span>. Pinne eee kazinja varsham thodagaiye polle plz ennod vazhakk ondakkallee plz kallu pidikka. Ellathinum orupad orupad nanni because eknne ninnenum njn parayunne ellam kekkannum nte pottatharathinu chirikkunennum everything nte kude eknne nikkunennu thanks a lot</p>
 
-      <p>I know 2026 wasn't always easy for us. There were days we misunderstood each other, days that felt heavier than they should have. But somehow, through all of it, we found our way back to each other — and that means more to me than any perfect year ever could. What we have is real, and I don't take it for granted.</p>
+      <p>Pinnee etra nall kude kanuvenn ariyaillaa anyways itrem nall nte lifil kude ninnenum pinnem <span class="highlight">Thank youu</span>. Nte eee kazinja kore yearsil ethavum nalla means "<span class="highlight">You are my favourite part of every year, Archanamadhu</span>".</p>
 
-      <p>So here is my only wish for 2027: that it is kinder to us. Calmer. That we get more of the good days — more small moments, more peace, more reasons to smile at each other for no reason at all. Whatever this year brings, the hard parts and the happy parts, I want you beside me through all of it.</p>
+      <p>New year ayit ennik oru wishe olluu plz ee oru week eggillum ennod adi omdakkate onnu erikk pleasee. Again <span class="highlight">You are my favourite part of every year, Archanamadhu</span>. And I hope, with all my heart, that I get to say that again at the end of this one too.</p>
 
-      <p>You are my favourite part of every year, Archanamadhu. And I hope, with all my heart, that I get to say that again at the end of this one too.</p>
+      <p><span class="highlight">I Love You Archanamadhu</span></p>
 
       <div class="letter-signoff">
-        <p class="closing">Happy New Year, my love. Always yours,</p>
-        <div class="letter-signature">— Bb</div>
+        <p class="closing">And A Happy New Year</p>
+        <div class="letter-signature">From yours</div>
       </div>
 
-      <button class="back-btn" id="back-btn" type="button">&larr; Back to the fireworks</button>
+      <button class="back-btn" id="back-btn" type="button" aria-label="Back to fireworks">&larr;</button>
     </div>
   </section>
 
