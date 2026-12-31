@@ -41,7 +41,14 @@
       animation: gentleGlow 4s ease-in-out infinite alternate;
     }
     h1 span { display: block; white-space: nowrap; }
-    h1 .line-year { font-size: clamp(1.5rem, 5.5vw, 2.8rem); }
+    h1 .line-year {
+      font-family: 'Bollivia Rosilla', 'Caveat', cursive;
+      font-size: clamp(1.6rem, 6vw, 3rem);
+      letter-spacing: 0.22em;
+      font-style: italic;
+      color: #ffe9bd;
+      margin-bottom: 4px;
+    }
     h1 .line-main { font-size: clamp(1.9rem, 7.5vw, 3.8rem); }
     h1 .line-name { font-size: clamp(1.7rem, 6.8vw, 3.4rem); }
     @keyframes gentleGlow {
@@ -51,23 +58,26 @@
     .letter-btn {
       position: fixed; left: 50%; transform: translateX(-50%); z-index: 3;
       bottom: calc(28px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
-      min-height: 48px; padding: 8px 26px; border-radius: 999px; cursor: pointer;
+      width: 48px; height: 48px; border-radius: 999px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
       background: rgba(20, 16, 8, 0.42); border: 1px solid rgba(255, 215, 140, 0.55);
-      color: #ffe9bd; font-family: 'Great Vibes', cursive; font-size: 1.7rem; line-height: 1.2;
-      white-space: nowrap;
+      color: #ffe9bd; font-size: 1.35rem; line-height: 1;
     }
     .letter-page {
       display: none; position: fixed; inset: 0; z-index: 4; overflow-y: auto;
       background: radial-gradient(ellipse at bottom, #0b1021 0%, #020308 100%);
       font-family: 'Caveat', cursive; color: #fff8e7;
-      padding: 28px 22px calc(36px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      padding: 28px 22px calc(92px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
     }
     .letter-page.open { display: block; }
     .letter-inner { max-width: 640px; margin: 0 auto; }
     .back-btn {
-      min-height: 44px; padding: 6px 20px; border-radius: 999px; cursor: pointer; margin-bottom: 24px;
-      background: transparent; border: 1px solid rgba(255, 215, 140, 0.45); color: #ffe9bd;
+      position: fixed; left: 50%; transform: translateX(-50%); z-index: 5;
+      bottom: calc(24px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      min-height: 44px; padding: 6px 22px; border-radius: 999px; cursor: pointer;
+      background: rgba(11, 16, 33, 0.85); border: 1px solid rgba(255, 215, 140, 0.45); color: #ffe9bd;
       font-family: 'Caveat', cursive; font-weight: 600; font-size: 1.4rem;
+      backdrop-filter: blur(6px);
     }
     .letter-date { text-align: center; font-size: 1.35rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255, 232, 183, 0.75); margin-bottom: 22px; }
     .letter-salutation { font-size: clamp(2.3rem, 8vw, 2.9rem); font-weight: 700; line-height: 1.2; margin-bottom: 20px; }
@@ -76,17 +86,15 @@
     .letter-signoff { margin-top: 6px; }
     .letter-signoff .closing { margin-bottom: 0.15em; }
     .letter-signature { font-size: clamp(2.4rem, 9vw, 3.1rem); font-weight: 700; line-height: 1.2; }
-    .letter-ps { text-align: center; margin-top: 26px; font-size: 1.45rem; font-weight: 500; color: rgba(255, 248, 231, 0.75); }
   </style>
 </head>
 <body>
   <canvas id="fireworks"></canvas>
   <div class="text-overlay"><h1><span class="line-year">2027</span><span class="line-main">Happy New Year</span><span class="line-name">Archanamadhu</span></h1></div>
-  <button class="letter-btn" id="open-letter" type="button">A letter for you</button>
+  <button class="letter-btn" id="open-letter" type="button" aria-label="Open letter">&#8594;</button>
 
   <section class="letter-page" id="letter-page" aria-label="Love letter" aria-hidden="true">
     <div class="letter-inner">
-      <button class="back-btn" id="back-btn" type="button">&larr; Back to the fireworks</button>
       <div class="letter-date">1 January 2027</div>
       <div class="letter-salutation">My dearest Archanamadhu,</div>
 
@@ -103,7 +111,7 @@
         <div class="letter-signature">— Bb</div>
       </div>
 
-      <div class="letter-ps">P.S. The fireworks were just an excuse. You were always the real celebration.</div>
+      <button class="back-btn" id="back-btn" type="button">&larr; Back to the fireworks</button>
     </div>
   </section>
 
