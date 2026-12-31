@@ -36,14 +36,14 @@
     .text-overlay { position: fixed; inset: 0; z-index: 2; display: flex; align-items: center; justify-content: center; pointer-events: none; padding: 20px; text-align: center; }
     h1 {
       font-family: 'The Secret Orchestra', 'Great Vibes', cursive;
-      font-weight: 400; color: #fff8e7; letter-spacing: 0; line-height: 1.15;
+      font-weight: 400; color: #fff8e7; letter-spacing: 0.04em; line-height: 1.25;
       text-shadow: 0 0 15px rgba(255, 223, 130, 0.85), 0 0 35px rgba(255, 175, 65, 0.55), 0 4px 18px rgba(0, 0, 0, 0.9);
       animation: gentleGlow 4s ease-in-out infinite alternate;
     }
     h1 span { display: block; white-space: nowrap; }
-    h1 .line-year { font-size: clamp(2.8rem, 12vw, 6.5rem); }
-    h1 .line-main { font-size: clamp(3.4rem, 15.5vw, 8.5rem); }
-    h1 .line-name { font-size: clamp(3.1rem, 14vw, 7.5rem); }
+    h1 .line-year { font-size: clamp(1.5rem, 5.5vw, 2.8rem); }
+    h1 .line-main { font-size: clamp(1.9rem, 7.5vw, 3.8rem); }
+    h1 .line-name { font-size: clamp(1.7rem, 6.8vw, 3.4rem); }
     @keyframes gentleGlow {
       from { text-shadow: 0 0 12px rgba(255, 223, 130, 0.7), 0 0 28px rgba(255, 175, 65, 0.4), 0 4px 18px rgba(0, 0, 0, 0.9); }
       to { text-shadow: 0 0 20px rgba(255, 235, 160, 1), 0 0 48px rgba(255, 185, 75, 0.75), 0 4px 18px rgba(0, 0, 0, 0.9); }
@@ -229,11 +229,8 @@
 
     let rockets = [];
     let sparks = [];
-    let flashAlpha = 0;
 
     function createRealisticBlast(x, y, palette) {
-      flashAlpha = 0.09;
-
       const shellRoll = Math.random();
       const primaryHue = palette[0];
       const secondaryHue = palette[1];
@@ -287,12 +284,6 @@
       ctx.globalCompositeOperation = 'source-over';
       ctx.fillStyle = 'rgba(3, 5, 14, 0.24)';
       ctx.fillRect(0, 0, width, height);
-
-      if (flashAlpha > 0.002) {
-        ctx.fillStyle = `rgba(255, 235, 190, ${flashAlpha})`;
-        ctx.fillRect(0, 0, width, height);
-        flashAlpha *= 0.82;
-      }
 
       ctx.globalCompositeOperation = 'lighter';
 
