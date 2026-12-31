@@ -81,15 +81,27 @@
       backdrop-filter: blur(6px);
     }
     .letter-date { text-align: center; font-size: 1.35rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255, 232, 183, 0.75); margin-bottom: 22px; }
-    .letter-salutation { font-size: clamp(2.3rem, 8vw, 2.9rem); font-weight: 700; line-height: 1.2; margin-bottom: 20px; }
+    .letter-salutation { font-size: clamp(2.3rem, 8vw, 2.9rem); font-weight: 700; line-height: 1.2; margin-bottom: 36px; }
     .letter-inner p { font-size: clamp(1.6rem, 6vw, 1.9rem); font-weight: 500; line-height: 1.45; margin-bottom: 0.9em; }
     .letter-inner .highlight {
       font-weight: 700;
       color: #ffe9bd;
       text-shadow: 0 0 12px rgba(255, 215, 130, 0.55);
     }
-    .letter-signoff { margin-top: 10px; }
+    .letter-inner .thank-you {
+      font-weight: 700;
+      color: #ff6b6b;
+      text-shadow: 0 0 12px rgba(255, 80, 80, 0.55);
+    }
+    .letter-signoff { margin-top: 12px; }
     .letter-signoff .closing { margin-bottom: 0.25em; }
+    .letter-signoff .from-yours {
+      font-size: clamp(1.6rem, 6vw, 1.9rem);
+      font-weight: 500;
+      line-height: 1.45;
+      color: #fff8e7;
+      margin-bottom: 0.2em;
+    }
     .letter-signature { font-size: clamp(2.4rem, 9vw, 3.1rem); font-weight: 700; line-height: 1.2; }
   </style>
 </head>
@@ -103,9 +115,9 @@
       <div class="letter-date">1 January 2027</div>
       <div class="letter-salutation"><span class="highlight">Nte ellam ellam ayya Archanamadhu,</span></div>
 
-      <p>Happy New Year, itrem nall ente lifil ellam sahich eknne ninnenu <span class="highlight">Thank you</span>. Pinne eee kazinja varsham thodagaiye polle plz ennod vazhakk ondakkallee plz kallu pidikka. Ellathinum orupad orupad nanni because eknne ninnenum njn parayunne ellam kekkannum nte pottatharathinu chirikkunennum everything nte kude eknne nikkunennu thanks a lot</p>
+      <p>Happy New Year, itrem nall ente lifil ellam sahich eknne ninnenu <span class="thank-you">Thank you</span>. Pinne eee kazinja varsham thodagaiye polle plz ennod vazhakk ondakkallee plz kallu pidikka. Ellathinum orupad orupad nanni because eknne ninnenum njn parayunne ellam kekkannum nte pottatharathinu chirikkunennum everything nte kude eknne nikkunennu thanks a lot</p>
 
-      <p>Pinnee etra nall kude kanuvenn ariyaillaa anyways itrem nall nte lifil kude ninnenum pinnem <span class="highlight">Thank youu</span>. Nte eee kazinja kore yearsil ethavum nalla means "<span class="highlight">You are my favourite part of every year, Archanamadhu</span>".</p>
+      <p>Pinnee etra nall kude kanuvenn ariyaillaa anyways itrem nall nte lifil kude ninnenum pinnem <span class="thank-you">Thank youu</span>. Nte eee kazinja kore yearsil ethavum nalla means "<span class="highlight">You are my favourite part of every year, Archanamadhu</span>".</p>
 
       <p>New year ayit ennik oru wishe olluu plz ee oru week eggillum ennod adi omdakkate onnu erikk pleasee. Again <span class="highlight">You are my favourite part of every year, Archanamadhu</span>. And I hope, with all my heart, that I get to say that again at the end of this one too.</p>
 
@@ -113,7 +125,8 @@
 
       <div class="letter-signoff">
         <p class="closing">And A Happy New Year</p>
-        <div class="letter-signature">From yours, <span class="highlight">— Bb</span></div>
+        <div class="from-yours">From yours</div>
+        <div class="letter-signature"><span class="highlight">— Bb</span></div>
       </div>
 
       <button class="back-btn" id="back-btn" type="button" aria-label="Back to fireworks">&larr;</button>
