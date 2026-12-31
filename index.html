@@ -6,7 +6,7 @@
   <title>Happy New Year</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     @font-face {
       font-family: 'Someone Lovely';
@@ -15,153 +15,90 @@
       font-style: normal;
       font-display: swap;
     }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
+    @font-face {
+      font-family: 'Bollivia Rosilla';
+      src: url('BolliviaRosilla.woff2') format('woff2'),
+           url('BolliviaRosilla.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
     }
-
-    body, html {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: radial-gradient(ellipse at bottom, #0b1021 0%, #020308 100%);
-    }
-
-    canvas {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 1;
-    }
-
-    .text-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 2;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      pointer-events: none;
-      padding: 20px;
-      text-align: center;
-    }
-
+    * { margin: 0; padding: 0; box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
+    body, html { width: 100%; height: 100%; overflow: hidden; background: radial-gradient(ellipse at bottom, #0b1021 0%, #020308 100%); }
+    canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
+    .text-overlay { position: fixed; inset: 0; z-index: 2; display: flex; align-items: center; justify-content: center; pointer-events: none; padding: 20px; text-align: center; }
     h1 {
       font-family: 'Someone Lovely', cursive;
-      font-size: clamp(3.2rem, 11vw, 7rem);
-      font-weight: 400;
-      color: #fff8e7;
-      letter-spacing: 3px;
-      line-height: 1.25;
-      text-shadow:
-        0 0 15px rgba(255, 223, 130, 0.85),
-        0 0 35px rgba(255, 175, 65, 0.55),
-        0 4px 18px rgba(0, 0, 0, 0.9);
+      font-weight: 400; color: #fff8e7; letter-spacing: 0; line-height: 1.15;
+      text-shadow: 0 0 15px rgba(255, 223, 130, 0.85), 0 0 35px rgba(255, 175, 65, 0.55), 0 4px 18px rgba(0, 0, 0, 0.9);
       animation: gentleGlow 4s ease-in-out infinite alternate;
     }
-
+    h1 span { display: block; white-space: nowrap; }
+    h1 .line-year { font-size: clamp(2.8rem, 12vw, 6.5rem); }
+    h1 .line-main { font-size: clamp(3.4rem, 15.5vw, 8.5rem); }
+    h1 .line-name { font-size: clamp(3.1rem, 14vw, 7.5rem); }
     @keyframes gentleGlow {
-      from {
-        text-shadow:
-          0 0 12px rgba(255, 223, 130, 0.7),
-          0 0 28px rgba(255, 175, 65, 0.4),
-          0 4px 18px rgba(0, 0, 0, 0.9);
-      }
-      to {
-        text-shadow:
-          0 0 20px rgba(255, 235, 160, 1),
-          0 0 48px rgba(255, 185, 75, 0.75),
-          0 4px 18px rgba(0, 0, 0, 0.9);
-      }
+      from { text-shadow: 0 0 12px rgba(255, 223, 130, 0.7), 0 0 28px rgba(255, 175, 65, 0.4), 0 4px 18px rgba(0, 0, 0, 0.9); }
+      to { text-shadow: 0 0 20px rgba(255, 235, 160, 1), 0 0 48px rgba(255, 185, 75, 0.75), 0 4px 18px rgba(0, 0, 0, 0.9); }
     }
-
-    #letterBtn {
-      position: fixed;
-      left: 50%;
-      bottom: 34px;
-      transform: translateX(-50%);
-      z-index: 3;
-      font-family: 'Caveat', cursive;
-      font-size: 1.6rem;
-      color: #fff8e7;
-      background: rgba(255, 223, 130, 0.12);
-      border: 1px solid rgba(255, 223, 130, 0.55);
-      border-radius: 999px;
-      padding: 6px 22px;
-      cursor: pointer;
+    .letter-btn {
+      position: fixed; left: 50%; transform: translateX(-50%); z-index: 3;
+      bottom: calc(28px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      min-height: 48px; padding: 8px 26px; border-radius: 999px; cursor: pointer;
+      background: rgba(20, 16, 8, 0.42); border: 1px solid rgba(255, 215, 140, 0.55);
+      color: #ffe9bd; font-family: 'Great Vibes', cursive; font-size: 1.7rem; line-height: 1.2;
+      white-space: nowrap;
     }
-
-    #letterPage {
-      position: fixed;
-      inset: 0;
-      z-index: 4;
-      display: none;
-      overflow-y: auto;
+    .letter-page {
+      display: none; position: fixed; inset: 0; z-index: 4; overflow-y: auto;
       background: radial-gradient(ellipse at bottom, #0b1021 0%, #020308 100%);
-      padding: 40px 22px;
+      font-family: 'Caveat', cursive; color: #fff8e7;
+      padding: 28px 22px calc(36px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
     }
-
-    .letter {
-      max-width: 560px;
-      margin: 0 auto;
-      background: #fff8e7;
-      color: #3a2a1a;
-      border-radius: 14px;
-      padding: 34px 28px;
-      font-family: 'Caveat', cursive;
-      font-size: 1.75rem;
-      line-height: 1.45;
+    .letter-page.open { display: block; }
+    .letter-inner { max-width: 640px; margin: 0 auto; }
+    .back-btn {
+      min-height: 44px; padding: 6px 20px; border-radius: 999px; cursor: pointer; margin-bottom: 24px;
+      background: transparent; border: 1px solid rgba(255, 215, 140, 0.45); color: #ffe9bd;
+      font-family: 'Caveat', cursive; font-weight: 600; font-size: 1.4rem;
     }
-
-    .letter h2 {
-      font-family: 'Caveat', cursive;
-      font-size: 2.4rem;
-      margin-bottom: 14px;
-    }
-
-    .letter p { margin-bottom: 14px; }
-
-    #backBtn {
-      display: block;
-      margin: 26px auto 0;
-      font-family: 'Caveat', cursive;
-      font-size: 1.5rem;
-      color: #fff8e7;
-      background: rgba(255, 223, 130, 0.12);
-      border: 1px solid rgba(255, 223, 130, 0.55);
-      border-radius: 999px;
-      padding: 6px 22px;
-      cursor: pointer;
-    }
+    .letter-date { text-align: center; font-size: 1.35rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255, 232, 183, 0.75); margin-bottom: 22px; }
+    .letter-salutation { font-size: clamp(2.3rem, 8vw, 2.9rem); font-weight: 700; line-height: 1.2; margin-bottom: 20px; }
+    .letter-inner p { font-size: clamp(1.6rem, 6vw, 1.9rem); font-weight: 500; line-height: 1.45; margin-bottom: 0.9em; }
+    .letter-inner p strong { font-weight: 700; color: #ffe9bd; }
+    .letter-signoff { margin-top: 6px; }
+    .letter-signoff .closing { margin-bottom: 0.15em; }
+    .letter-signature { font-size: clamp(2.4rem, 9vw, 3.1rem); font-weight: 700; line-height: 1.2; }
+    .letter-ps { text-align: center; margin-top: 26px; font-size: 1.45rem; font-weight: 500; color: rgba(255, 248, 231, 0.75); }
   </style>
 </head>
 <body>
-
   <canvas id="fireworks"></canvas>
+  <div class="text-overlay"><h1><span class="line-year">2027</span><span class="line-main">Happy New Year</span><span class="line-name">Archanamadhu</span></h1></div>
+  <button class="letter-btn" id="open-letter" type="button">A letter for you</button>
 
-  <div class="text-overlay">
-    <h1>2027<br>Happy New Year<br>Archanamadhu</h1>
-  </div>
+  <section class="letter-page" id="letter-page" aria-label="Love letter" aria-hidden="true">
+    <div class="letter-inner">
+      <button class="back-btn" id="back-btn" type="button">&larr; Back to the fireworks</button>
+      <div class="letter-date">1 January 2027</div>
+      <div class="letter-salutation">My dearest Archanamadhu,</div>
 
-  <button id="letterBtn">A letter for you &rarr;</button>
+      <p>Another year is ending, and before the calendar turns, there is one thing I want to say properly — <strong>thank you</strong>. Thank you for staying, for listening, for laughing with me on the ordinary days, and for being the person my mind goes to first, whatever the day brings.</p>
 
-  <div id="letterPage">
-    <div class="letter">
-      <h2>Dear Archanamadhu,</h2>
-      <p>2026 wasn't always easy for us, but we found our way back to each other, and that means everything to me.</p>
-      <p>Thank you for staying, for understanding me, and for making even ordinary days feel special.</p>
-      <p>I hope 2027 is kinder and calmer for you, and good to you in every way. Whatever this year brings, I want you beside me through it.</p>
-      <p>Happy New Year, Archanamadhu.</p>
-      <p>&mdash; Bb</p>
+      <p>I know 2026 wasn't always easy for us. There were days we misunderstood each other, days that felt heavier than they should have. But somehow, through all of it, we found our way back to each other — and that means more to me than any perfect year ever could. What we have is real, and I don't take it for granted.</p>
+
+      <p>So here is my only wish for 2027: that it is kinder to us. Calmer. That we get more of the good days — more small moments, more peace, more reasons to smile at each other for no reason at all. Whatever this year brings, the hard parts and the happy parts, I want you beside me through all of it.</p>
+
+      <p>You are my favourite part of every year, Archanamadhu. And I hope, with all my heart, that I get to say that again at the end of this one too.</p>
+
+      <div class="letter-signoff">
+        <p class="closing">Happy New Year, my love. Always yours,</p>
+        <div class="letter-signature">— Bb</div>
+      </div>
+
+      <div class="letter-ps">P.S. The fireworks were just an excuse. You were always the real celebration.</div>
     </div>
-    <button id="backBtn">&larr; Back to the fireworks</button>
-  </div>
+  </section>
 
   <script>
     const canvas = document.getElementById('fireworks');
@@ -335,16 +272,7 @@
     }
 
     window.addEventListener('pointerdown', (e) => {
-      if (e.target.id === 'letterBtn' || e.target.id === 'backBtn') return;
       rockets.push(new Rocket(e.clientX, e.clientY));
-    });
-
-    document.getElementById('letterBtn').addEventListener('click', () => {
-      document.getElementById('letterPage').style.display = 'block';
-    });
-
-    document.getElementById('backBtn').addEventListener('click', () => {
-      document.getElementById('letterPage').style.display = 'none';
     });
 
     let timer = 0;
@@ -389,6 +317,22 @@
     setTimeout(() => rockets.push(new Rocket(width * 0.5, height * 0.2)), 600);
 
     loop();
+  </script>
+  <script>
+    const letterPage = document.getElementById('letter-page');
+    const openLetterBtn = document.getElementById('open-letter');
+    const backBtn = document.getElementById('back-btn');
+    openLetterBtn.addEventListener('pointerdown', (e) => { e.stopPropagation(); });
+    letterPage.addEventListener('pointerdown', (e) => { e.stopPropagation(); });
+    openLetterBtn.addEventListener('click', () => {
+      letterPage.classList.add('open');
+      letterPage.setAttribute('aria-hidden', 'false');
+      letterPage.scrollTop = 0;
+    });
+    backBtn.addEventListener('click', () => {
+      letterPage.classList.remove('open');
+      letterPage.setAttribute('aria-hidden', 'true');
+    });
   </script>
 </body>
 </html>
