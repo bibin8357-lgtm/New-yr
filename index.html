@@ -108,7 +108,12 @@
       font-weight: 500;
       line-height: 1.5;
       margin-bottom: 1em;
-      text-align: left;
+      text-align: justify;
+      text-justify: inter-word;
+      text-align-last: left;
+      word-spacing: normal;
+      letter-spacing: normal;
+      hyphens: none;
     }
     .letter-inner .highlight {
       font-weight: 700;
@@ -121,7 +126,7 @@
       text-shadow: 0 0 12px rgba(255, 80, 80, 0.55);
     }
     .letter-signoff { margin-top: 16px; text-align: left; }
-    .letter-signoff .closing { margin-bottom: 0.25em; }
+    .letter-signoff .closing { margin-bottom: 0.25em; text-align: left; }
     .letter-signoff .from-yours {
       font-size: clamp(1.6rem, 6vw, 1.9rem);
       font-weight: 500;
